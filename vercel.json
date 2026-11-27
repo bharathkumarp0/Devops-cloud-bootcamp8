@@ -1,15 +1,4 @@
-
-{
-  "rewrites": [
-    {
-      "source": "/demo",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/demo/",
-      "destination": "/index.html"
-    },
-    {
+ {
       "source": "/(.*)",
       "destination": "/index.html"
     }
