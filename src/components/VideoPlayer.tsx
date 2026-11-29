@@ -94,3 +94,35 @@ export default function VideoPlayer({ url, title, poster, startAt, facade = fals
             <Play className="ml-1" size={30} fill="currentColor" aria-hidden />
           </span>
         </button>
+      </div>
+    )
+  }
+
+  if (failed) {
+    return (
+      <div className={frame} role="alert">
+        <div className="absolute inset-0 grid place-items-center p-6 text-center text-white">
+          <div><VideoOff className="mx-auto mb-2" size={32} aria-hidden /><p className="font-semibold">This video could not be loaded.</p><p className="mt-1 text-sm text-white/70">Please refresh the page or try again later.</p></div>
+        </div>
+      </div>
+    )
+  }
+
+  const start = Math.max(0, Math.floor(startAt ?? 0))
+  if (source.kind === 'file') {
+    return (
+      <div className={frame}>
+        <video key={`${source.src}#${start}`} className="h-full w-full bg-black" controls playsInline preload="metadata" autoPlay={autoplay}
+          poster={poster || undefined} aria-label={title} onError={() => setFailed(true)}>
+          <source src={start ? `${source.src}#t=${start}` : source.src} />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    )
+  }
+
+  const src = source.kind === 'bunny'
+    ? `${source.src}${start ? `&t=${start}s` : ''}`
+    : source.kind === 'youtube'
+      ? `https://www.youtube-nocookie.com/embed/${source.id}?rel=0&modestbranding=1&playsinline=1${autoplay ? '&autoplay=1' : ''}${start ? `&start=${start}` : ''}`
+      : `https://player.vimeo.com/video/${source.id}?dnt=1${source.hash ? `&h=${source.hash}` : ''}${autoplay ? '&autoplay=1' : ''}${start ? `#t=${start}s` : ''}`
