@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Play, VideoOff } from 'lucide-react'
 
 type Source =
+  | { kind: 'bunny'; src: string }
   | { kind: 'youtube'; id: string }
   | { kind: 'vimeo'; id: string; hash?: string }
   | { kind: 'file'; src: string }
@@ -14,6 +15,16 @@ export function parseVideoUrl(raw: string): Source | null {
   if (u.protocol !== 'https:' && u.origin !== window.location.origin) return null
   const host = u.hostname.replace(/^www\./, '').replace(/^m\./, '')
 
+  // Accept only Bunny's official embed player URL, with the signed token pair.
+  if (host === 'player.mediadelivery.net') {
+    const parts = u.pathname.split('/').filter(Boolean)
+    const validPath = parts.length === 3 && parts[0] === 'embed' && /^\d+$/.test(parts[1]) &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parts[2])
+    const token = u.searchParams.get('token') || ''
+    const expires = u.searchParams.get('expires') || ''
+    if (!validPath || !/^[a-f0-9]{64}$/i.test(token) || !/^\d{10}$/.test(expires) || Number(expires) <= Math.floor(Date.now() / 1000)) return null
+    return { kind: 'bunny', src: u.href }
+  }
   if (host === 'youtube.com' || host === 'youtube-nocookie.com' || host === 'youtu.be') {
     const parts = u.pathname.split('/').filter(Boolean)
     const id = host === 'youtu.be' ? parts[0] : u.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : '')
@@ -62,7 +73,7 @@ export default function VideoPlayer({ url, title, poster, startAt, facade = fals
   const autoplay = facade || (startAt ?? 0) > 0
 
   if (!source) {
-    if (url) console.warn('[VideoPlayer] Unsupported video URL. Use an https mp4/webm, YouTube or Vimeo link.')
+    if (url) console.warn('[VideoPlayer] Unsupported or unsigned video URL. Use a signed Bunny embed, https mp4/webm, YouTube or Vimeo link.')
     return (
       <div className={frame} role="img" aria-label={title}>
         {poster ? <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" /> : <PosterArt />}
@@ -83,40 +94,3 @@ export default function VideoPlayer({ url, title, poster, startAt, facade = fals
             <Play className="ml-1" size={30} fill="currentColor" aria-hidden />
           </span>
         </button>
-      </div>
-    )
-  }
-
-  if (failed) {
-    return (
-      <div className={frame} role="alert">
-        <div className="absolute inset-0 grid place-items-center p-6 text-center text-white">
-          <div><VideoOff className="mx-auto mb-2" size={32} aria-hidden /><p className="font-semibold">This video could not be loaded.</p><p className="mt-1 text-sm text-white/70">Please refresh the page or try again later.</p></div>
-        </div>
-      </div>
-    )
-  }
-
-  const start = Math.max(0, Math.floor(startAt ?? 0))
-  if (source.kind === 'file') {
-    return (
-      <div className={frame}>
-        <video key={`${source.src}#${start}`} className="h-full w-full bg-black" controls playsInline preload="metadata" autoPlay={autoplay}
-          poster={poster || undefined} aria-label={title} onError={() => setFailed(true)}>
-          <source src={start ? `${source.src}#t=${start}` : source.src} />
-          Your browser does not support HTML5 video.
-        </video>
-      </div>
-    )
-  }
-
-  const src = source.kind === 'youtube'
-    ? `https://www.youtube-nocookie.com/embed/${source.id}?rel=0&modestbranding=1&playsinline=1${autoplay ? '&autoplay=1' : ''}${start ? `&start=${start}` : ''}`
-    : `https://player.vimeo.com/video/${source.id}?dnt=1${source.hash ? `&h=${source.hash}` : ''}${autoplay ? '&autoplay=1' : ''}${start ? `#t=${start}s` : ''}`
-  return (
-    <div className={frame}>
-      <iframe key={src} src={src} title={title} className="absolute inset-0 h-full w-full border-0" loading="lazy"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-    </div>
-  )
-}
