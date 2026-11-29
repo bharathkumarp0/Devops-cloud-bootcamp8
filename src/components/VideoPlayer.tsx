@@ -94,3 +94,154 @@ function PosterArt() {
       <g stroke="#38BDF8" strokeWidth="6" strokeLinecap="round" opacity=".35">
         <path d="M60 70h150M60 100h230M60 130h120M60 160h190" />
       </g>
+      <g fill="none" stroke="#fff" strokeWidth="3" opacity=".55">
+        <path d="M120 300h100M260 300h100M400 300h100" />
+      </g>
+      <g fill="#fff" opacity=".85">
+        {[110, 250, 390, 530].map((x) => (
+          <circle key={x} cx={x} cy="300" r="12" />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+type Props = {
+  url: string
+  title: string
+  poster?: string
+  startAt?: number
+  /** Show a thumbnail + play button first and only load the player after a click. */
+  facade?: boolean
+  emptyMessage?: string
+}
+
+export default function VideoPlayer({
+  url,
+  title,
+  poster,
+  startAt,
+  facade = false,
+  emptyMessage = 'Video coming soon.',
+}: Props) {
+  const source = parseVideoUrl(url)
+  const [started, setStarted] = useState(!facade)
+  const [failed, setFailed] = useState(false)
+  const frame = 'relative aspect-video w-full overflow-hidden rounded-2xl bg-navy shadow-lift'
+  const autoplay = facade || (startAt ?? 0) > 0
+
+  if (!source) {
+    if (url) {
+      console.warn(
+        '[VideoPlayer] Unsupported or unsigned video URL. Use a signed Bunny embed, https mp4/webm, YouTube or Vimeo link.',
+      )
+    }
+
+    return (
+      <div className={frame} role="img" aria-label={title}>
+        {poster ? (
+          <img
+            src={poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-60"
+            loading="lazy"
+          />
+        ) : (
+          <PosterArt />
+        )}
+        <div className="absolute inset-0 grid place-items-center bg-navy/40 p-6 text-center text-white">
+          <div>
+            <VideoOff className="mx-auto mb-2" size={32} aria-hidden="true" />
+            <p className="font-semibold">{emptyMessage}</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (!started) {
+    return (
+      <div className={frame}>
+        {poster ? (
+          <img
+            src={poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <PosterArt />
+        )}
+        <button
+          type="button"
+          onClick={() => setStarted(true)}
+          aria-label={`Play video: ${title}`}
+          className="group absolute inset-0 grid place-items-center bg-navy/20 transition hover:bg-navy/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/60"
+        >
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-navy shadow-lift transition group-hover:scale-105 sm:h-20 sm:w-20">
+            <Play className="ml-1" size={30} fill="currentColor" aria-hidden="true" />
+          </span>
+        </button>
+      </div>
+    )
+  }
+
+  if (failed) {
+    return (
+      <div className={frame} role="alert">
+        <div className="absolute inset-0 grid place-items-center p-6 text-center text-white">
+          <div>
+            <VideoOff className="mx-auto mb-2" size={32} aria-hidden="true" />
+            <p className="font-semibold">This video could not be loaded.</p>
+            <p className="mt-1 text-sm text-white/70">Please refresh the page or try again later.</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const start = Math.max(0, Math.floor(startAt ?? 0))
+
+  if (source.kind === 'file') {
+    return (
+      <div className={frame}>
+        <video
+          key={`${source.src}#${start}`}
+          className="h-full w-full bg-black"
+          controls
+          playsInline
+          preload="metadata"
+          autoPlay={autoplay}
+          poster={poster || undefined}
+          aria-label={title}
+          onError={() => setFailed(true)}
+        >
+          <source src={start ? `${source.src}#t=${start}` : source.src} />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    )
+  }
+
+  const src =
+    source.kind === 'bunny'
+      ? `${source.src}${start ? `&t=${start}s` : ''}`
+      : source.kind === 'youtube'
+        ? `https://www.youtube-nocookie.com/embed/${source.id}?rel=0&modestbranding=1&playsinline=1${autoplay ? '&autoplay=1' : ''}${start ? `&start=${start}` : ''}`
+        : `https://player.vimeo.com/video/${source.id}?dnt=1${source.hash ? `&h=${source.hash}` : ''}${autoplay ? '&autoplay=1' : ''}${start ? `#t=${start}s` : ''}`
+
+  return (
+    <div className={frame}>
+      <iframe
+        key={src}
+        src={src}
+        title={title}
+        className="absolute inset-0 h-full w-full border-0"
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </div>
+  )
+}
