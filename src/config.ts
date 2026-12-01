@@ -1,7 +1,7 @@
 // Edit this file to update links and contact details. Empty values are hidden.
 // Optional hero photo/illustration: put a file named hero.jpg in /public and it replaces the drawn illustration.
 export const HERO_IMAGE = '/hero.jpg'
-export const LINKS = { linkedin: '', github: '', email: '', whatsapp: '' }
+export const LINKS = { linkedin: '', github: '', email: 'devopscloudbootcamp8@gmail.com', whatsapp: '' }
 export const NAV = [
   ['Free Demo', '#demo-preview'], ['Technologies', '#technologies'], ['Project', '#project'], ['Benefits', '#benefits'],
   ['Instructor', '#instructor'], ['Pricing', '#pricing'], ['FAQ', '#faq'],
