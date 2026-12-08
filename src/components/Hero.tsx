@@ -1,40 +1,46 @@
-import { useState } from 'react'
-import { ArrowRight, Check, Cloud, Code2, GitBranch, Lightbulb, Play, Rocket, Workflow } from 'lucide-react'
+import { ArrowRight, Cloud, Code2, Play, ShoppingBag, CheckCircle2 } from 'lucide-react'
 import { RegisterButton } from './ui'
 
 const stats = [['36 Days', '6 + 30 days'], ['Live Online', 'Evening sessions'], ['₹999', 'Introductory fee'], ['Project-Based', 'Idea to deployment']]
-const stages = [
-  { label: 'Ideate', icon: Lightbulb, title: 'Start with a real problem', subtitle: 'Hackathon & Product Development', tasks: ['Identify a problem', 'Generate and plan an idea', 'Prepare your project pitch'], day: 'Days 1–6', code: ['Problem → Idea', 'Idea → MVP', 'MVP → Pitch'], caption: 'Turn an idea into a working MVP.' },
-  { label: 'Build', icon: Code2, title: 'Make your application work', subtitle: 'Application development', tasks: ['Frontend & backend workflow', 'Build a working MVP', 'Store and manage code with Git'], day: 'Days 1–6 and 7–36', code: ['Frontend + Backend', 'Application → GitHub', 'Git → Build'], caption: 'Build and version the same application.' },
-  { label: 'Automate', icon: Workflow, title: 'Connect your delivery pipeline', subtitle: 'DevOps & Cloud Engineering', tasks: ['Containerize with Docker', 'Build and test with CI/CD', 'Automate with Jenkins'], day: 'Days 7–36', code: ['Code → Docker', 'Build → Test', 'Test → Deploy'], caption: 'Learn repeatable software delivery.' },
-  { label: 'Deploy', icon: Cloud, title: 'Take your project to the cloud', subtitle: 'Cloud deployment & monitoring', tasks: ['Deploy with Kubernetes and AWS', 'Manage infrastructure and configuration', 'Monitor and troubleshoot'], day: 'Days 7–36', code: ['Container → Kubernetes', 'Kubernetes → AWS', 'Monitor → Improve'], caption: 'A working application deployed on the cloud.' },
-] as const
 
-function ProjectExplorer() {
-  const [active, setActive] = useState(0)
-  const s = stages[active]
-  const Icon = s.icon
+/** An original, illustrative project visual. No fabricated student result or live status. */
+function ProjectVisual() {
   return (
-    <div className="ph-lab">
-      <div className="ph-lab-top"><span className="ph-window-dots" aria-hidden><i/><i/><i/></span><span>PROJECT / LEARNING PATH</span><GitBranch size={17} aria-hidden /></div>
-      <div className="ph-lab-body">
-        <div className="ph-lab-title"><div><span className="ph-mini-label">EXPLORE YOUR JOURNEY</span><h2>One idea. One project.</h2></div><span className="ph-lab-mark"><Rocket size={25} aria-hidden/></span></div>
-        <div className="ph-stage-buttons" role="group" aria-label="Explore the project lifecycle">
-          {stages.map(({label,icon:StageIcon},i)=><button key={label} type="button" onClick={()=>setActive(i)} aria-pressed={i===active}><StageIcon size={20} aria-hidden/><span>{label}</span></button>)}
+    <figure className="ph-project-visual">
+      <div className="ph-visual-canvas">
+        <svg className="ph-visual-decoration" viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="408" cy="96" r="112" fill="#E3DBFF"/>
+          <circle cx="408" cy="96" r="145" fill="none" stroke="#D1C6F7" strokeWidth="1.2"/>
+          <circle cx="408" cy="96" r="178" fill="none" stroke="#D1C6F7" strokeWidth="1.2"/>
+          <path d="M0 312Q104 250 210 324T520 290V400H0Z" fill="#E9E4FC"/>
+          <path d="M30 65h18m-9-9v18M471 318h20m-10-10v20" stroke="#8B79D0" strokeWidth="2" strokeLinecap="round"/>
+          <circle cx="68" cy="302" r="5" fill="#B59FEE"/>
+          <circle cx="454" cy="203" r="4" fill="#B59FEE"/>
+        </svg>
+        <div className="ph-visual-topline"><span>BUILD SOMETHING REAL</span><span className="ph-visual-edition">01 / PROJECT</span></div>
+        <div className="ph-visual-cloud" aria-hidden="true"><Cloud size={31} strokeWidth={1.7}/></div>
+        <div className="ph-laptop" aria-hidden="true">
+          <div className="ph-laptop-screen">
+            <div className="ph-store">
+              <div className="ph-store-nav"><div className="ph-store-logo"><ShoppingBag size={13}/> ShopSphere</div><div className="ph-store-nav-lines"><i/><i/><i/></div></div>
+              <div className="ph-store-banner"><div><span>DEMO STORE</span><strong>Everyday<br/>essentials.</strong><i/></div><div className="ph-store-bag"><svg viewBox="0 0 96 100" fill="none"><path d="M22 34h53l8 57H14z" fill="#B8A7ED"/><path d="M35 36V24a13 13 0 0 1 26 0v12" stroke="#6954AD" strokeWidth="4" strokeLinecap="round"/><path d="M45 56h15" stroke="#6954AD" strokeWidth="3" strokeLinecap="round"/></svg></div></div>
+              <div className="ph-store-products">
+                <div><div className="ph-product-picture peach"><svg viewBox="0 0 64 64" fill="none"><path d="M19 15h26l-3 42H22z" fill="#D99A75"/><path d="M17 13h30v5H17z" fill="#8C583D"/><path d="M22 29h20v15H22z" fill="#FAE1C9"/></svg></div><i/><b/></div>
+                <div><div className="ph-product-picture green"><svg viewBox="0 0 64 64" fill="none"><path d="M23 36h20l-4 20H27z" fill="#A3A77C"/><path d="M33 39c-17-4-22-16-19-25 12 2 18 11 19 25ZM33 39c17-7 20-19 17-29-12 5-17 15-17 29Z" fill="#67834D"/></svg></div><i/><b/></div>
+                <div><div className="ph-product-picture lilac"><svg viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="45" rx="4" fill="#A99AD9"/><path d="M21 12v41M28 22h14M28 28h10" stroke="#7661B6" strokeWidth="2" strokeLinecap="round"/></svg></div><i/><b/></div>
+              </div>
+            </div>
+          </div>
+          <div className="ph-laptop-base"><i/></div>
         </div>
-        <div className="ph-lab-progress" aria-hidden>{stages.map((stage,i)=><span key={stage.label} className={i<=active?'is-filled':''}/>)}</div>
-        <div className="ph-stage-detail" aria-live="polite">
-          <div className="ph-stage-heading"><span className="ph-stage-symbol"><Icon size={23} aria-hidden/></span><div><span className="ph-mini-label">{s.day}</span><h3>{s.title}</h3></div></div>
-          <p className="ph-stage-sub">{s.subtitle}</p>
-          <ul>{s.tasks.map(task=><li key={task}><Check size={16} aria-hidden/>{task}</li>)}</ul>
-          <div className="ph-code-flow">{s.code.map((line,i)=><div key={line}><span>0{i+1}</span><code>{line}</code></div>)}</div>
-          <p className="ph-stage-caption">{s.caption}</p>
-        </div>
-        <div className="ph-lab-bottom"><span>Interactive course preview · {active+1} of {stages.length}</span><button type="button" onClick={()=>setActive((active+1)%stages.length)}>{active===stages.length-1?'Start again':'Next step'} <ArrowRight size={16} aria-hidden/></button></div>
+        <div className="ph-visual-code"><span className="ph-visual-icon"><Code2 size={21} strokeWidth={1.8}/></span><div><strong>Build your application</strong><small>Hands-on product development</small></div></div>
+        <div className="ph-visual-deploy"><span className="ph-visual-icon"><CheckCircle2 size={21} strokeWidth={1.8}/></span><div><strong>Cloud-ready skills</strong><small>Automate and deploy</small></div></div>
       </div>
-    </div>
+      <figcaption className="ph-visual-caption"><span><ShoppingBag size={16} aria-hidden/> ShopSphere · Illustrative demo project</span><a href="#demo-preview">See the practical demo <ArrowRight size={15} aria-hidden/></a></figcaption>
+    </figure>
   )
 }
+
 export default function Hero() {
   return (
     <section id="top" className="ph-hero">
@@ -45,11 +51,12 @@ export default function Hero() {
             <h1>Hackathon to DevOps &amp; Cloud Engineering <span>Bootcamp<span aria-hidden className="ph-title-dot">.</span></span></h1>
             <p className="ph-tagline">From an Idea to a Deployed Product</p>
             <p className="ph-intro">Ideate, build and pitch a working MVP in six days, then learn to containerize, automate, deploy and monitor it with 30 days of practical DevOps and cloud training.</p>
+            <div className="ph-quick-facts"><span><strong>36 days</strong> · Live online evenings</span><span><strong>₹999</strong> · First batch fee</span></div>
             <div className="ph-actions"><RegisterButton/><a className="ph-demo-button" href="#demo-preview"><Play size={18} aria-hidden/>Watch Free Practical Demo</a></div>
             <p className="ph-free-note">Free registration · Explore the full demo before paying</p>
             <a href="#curriculum" className="ph-link">Explore Curriculum <ArrowRight size={16} aria-hidden/></a>
           </div>
-          <ProjectExplorer/>
+          <ProjectVisual/>
         </div>
         <dl className="ph-stats">{stats.map(([a,b],i)=><div key={a}><span className="ph-stat-num" aria-hidden>0{i+1}</span><div><dt>{a}</dt><dd>{b}</dd></div></div>)}</dl>
       </div>

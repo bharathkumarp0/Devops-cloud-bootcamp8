@@ -12,7 +12,7 @@ export default function App() {
       <a href="#curriculum" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
       <div className="premium-home">
       <Navbar />
-      <main><Hero /><Curriculum /><DemoPreview /><Technologies /><Project /><Benefits /><Instructor /><Pricing /><FAQ /></main>
+      <main><Hero /><DemoPreview /><Curriculum /><Technologies /><Project /><Benefits /><Instructor /><Pricing /><FAQ /></main>
       <Footer />
       </div>
       <Overlays />

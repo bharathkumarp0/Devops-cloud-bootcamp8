@@ -17,7 +17,7 @@ export default function DemoPreview() {
   return (
     <section id="demo-preview" className="ph-section ph-band py-12 md:py-20" aria-labelledby="demo-heading">
       <div className="ph-container">
-        <div className="text-center">
+        <div className="text-left">
           <p className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand shadow-card">Free practical demo</p>
         </div>
         <div id="demo-heading"><SectionHeading title="Experience DevOps in Action – Before You Enroll"
