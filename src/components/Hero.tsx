@@ -1,52 +1,57 @@
-import { useEffect, useState } from 'react'
-import { Play } from 'lucide-react'
-import HeroArt from './HeroArt'
-import { HERO_IMAGE } from '../config'
-import { Reveal, RegisterButton } from './ui'
+import { useState } from 'react'
+import { ArrowRight, Check, Cloud, Code2, GitBranch, Lightbulb, Play, Rocket, Workflow } from 'lucide-react'
+import { RegisterButton } from './ui'
 
 const stats = [['36 Days', '6 + 30 days'], ['Live Online', 'Evening sessions'], ['₹999', 'Introductory fee'], ['Project-Based', 'Idea to deployment']]
+const stages = [
+  { label: 'Ideate', icon: Lightbulb, title: 'Start with a real problem', subtitle: 'Hackathon & Product Development', tasks: ['Identify a problem', 'Generate and plan an idea', 'Prepare your project pitch'], day: 'Days 1–6', code: ['Problem → Idea', 'Idea → MVP', 'MVP → Pitch'], caption: 'Turn an idea into a working MVP.' },
+  { label: 'Build', icon: Code2, title: 'Make your application work', subtitle: 'Application development', tasks: ['Frontend & backend workflow', 'Build a working MVP', 'Store and manage code with Git'], day: 'Days 1–6 and 7–36', code: ['Frontend + Backend', 'Application → GitHub', 'Git → Build'], caption: 'Build and version the same application.' },
+  { label: 'Automate', icon: Workflow, title: 'Connect your delivery pipeline', subtitle: 'DevOps & Cloud Engineering', tasks: ['Containerize with Docker', 'Build and test with CI/CD', 'Automate with Jenkins'], day: 'Days 7–36', code: ['Code → Docker', 'Build → Test', 'Test → Deploy'], caption: 'Learn repeatable software delivery.' },
+  { label: 'Deploy', icon: Cloud, title: 'Take your project to the cloud', subtitle: 'Cloud deployment & monitoring', tasks: ['Deploy with Kubernetes and AWS', 'Manage infrastructure and configuration', 'Monitor and troubleshoot'], day: 'Days 7–36', code: ['Container → Kubernetes', 'Kubernetes → AWS', 'Monitor → Improve'], caption: 'A working application deployed on the cloud.' },
+] as const
 
-/** Shows /hero.jpg if you add one to public/ (e.g. an AI-generated image); otherwise the drawn illustration. */
-function HeroVisual() {
-  const [src, setSrc] = useState<string | null>(null)
-  useEffect(() => {
-    const img = new Image()
-    img.onload = () => setSrc(HERO_IMAGE)
-    img.src = HERO_IMAGE
-  }, [])
-  if (src) return <img src={src} alt="DevOps and cloud engineering bootcamp" width={800} height={640} decoding="async" className="mx-auto w-full max-w-lg rounded-3xl object-cover shadow-lift" />
-  return <div className="mx-auto w-full max-w-lg"><HeroArt /></div>
+function ProjectExplorer() {
+  const [active, setActive] = useState(0)
+  const s = stages[active]
+  const Icon = s.icon
+  return (
+    <div className="ph-lab">
+      <div className="ph-lab-top"><span className="ph-window-dots" aria-hidden><i/><i/><i/></span><span>PROJECT / LEARNING PATH</span><GitBranch size={17} aria-hidden /></div>
+      <div className="ph-lab-body">
+        <div className="ph-lab-title"><div><span className="ph-mini-label">EXPLORE YOUR JOURNEY</span><h2>One idea. One project.</h2></div><span className="ph-lab-mark"><Rocket size={25} aria-hidden/></span></div>
+        <div className="ph-stage-buttons" role="group" aria-label="Explore the project lifecycle">
+          {stages.map(({label,icon:StageIcon},i)=><button key={label} type="button" onClick={()=>setActive(i)} aria-pressed={i===active}><StageIcon size={20} aria-hidden/><span>{label}</span></button>)}
+        </div>
+        <div className="ph-lab-progress" aria-hidden>{stages.map((stage,i)=><span key={stage.label} className={i<=active?'is-filled':''}/>)}</div>
+        <div className="ph-stage-detail" aria-live="polite">
+          <div className="ph-stage-heading"><span className="ph-stage-symbol"><Icon size={23} aria-hidden/></span><div><span className="ph-mini-label">{s.day}</span><h3>{s.title}</h3></div></div>
+          <p className="ph-stage-sub">{s.subtitle}</p>
+          <ul>{s.tasks.map(task=><li key={task}><Check size={16} aria-hidden/>{task}</li>)}</ul>
+          <div className="ph-code-flow">{s.code.map((line,i)=><div key={line}><span>0{i+1}</span><code>{line}</code></div>)}</div>
+          <p className="ph-stage-caption">{s.caption}</p>
+        </div>
+        <div className="ph-lab-bottom"><span>Interactive course preview · {active+1} of {stages.length}</span><button type="button" onClick={()=>setActive((active+1)%stages.length)}>{active===stages.length-1?'Start again':'Next step'} <ArrowRight size={16} aria-hidden/></button></div>
+      </div>
+    </div>
+  )
 }
-
 export default function Hero() {
   return (
-    <section id="top" className="bg-gradient-to-b from-soft/70 to-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:py-16 lg:grid-cols-2">
-        <Reveal>
-          <p className="mb-3 inline-block rounded-full bg-soft px-3 py-1 text-sm font-semibold text-brand">College Skill Development Program</p>
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl">
-            Hackathon to DevOps &amp; Cloud Engineering <span className="text-brand">Bootcamp</span>
-          </h1>
-          <p className="mt-4 inline-block rounded-lg bg-soft px-3 py-2 font-semibold italic text-navy">From an Idea to a Deployed Product</p>
-          <p className="mt-4 max-w-xl text-lg text-muted">
-            Ideate, build and pitch a working MVP in six days, then learn to containerize, automate, deploy and monitor it with 30 days of practical DevOps and cloud training.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <RegisterButton />
-            <a href="#demo-preview" className="inline-flex items-center justify-center gap-2 rounded-xl bg-soft px-6 py-3 font-semibold text-navy transition hover:bg-brand/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50">
-              <Play size={18} aria-hidden /> Watch Free Practical Demo
-            </a>
-            <a href="#curriculum" className="inline-flex items-center justify-center rounded-xl border border-brand/30 px-6 py-3 font-semibold text-brand transition hover:bg-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50">Explore Curriculum</a>
+    <section id="top" className="ph-hero">
+      <div className="ph-container">
+        <div className="ph-hero-grid">
+          <div className="ph-hero-copy">
+            <p className="ph-eyebrow"><span/>College Skill Development Program</p>
+            <h1>Hackathon to DevOps &amp; Cloud Engineering <span>Bootcamp<span aria-hidden className="ph-title-dot">.</span></span></h1>
+            <p className="ph-tagline">From an Idea to a Deployed Product</p>
+            <p className="ph-intro">Ideate, build and pitch a working MVP in six days, then learn to containerize, automate, deploy and monitor it with 30 days of practical DevOps and cloud training.</p>
+            <div className="ph-actions"><RegisterButton/><a className="ph-demo-button" href="#demo-preview"><Play size={18} aria-hidden/>Watch Free Practical Demo</a></div>
+            <p className="ph-free-note">Free registration · Explore the full demo before paying</p>
+            <a href="#curriculum" className="ph-link">Explore Curriculum <ArrowRight size={16} aria-hidden/></a>
           </div>
-          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map(([a, b]) => (
-              <div key={a} className="rounded-2xl bg-white p-3 shadow-card">
-                <dt className="font-bold text-navy">{a}</dt><dd className="text-xs text-muted">{b}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-        <Reveal delay={0.1}><HeroVisual /></Reveal>
+          <ProjectExplorer/>
+        </div>
+        <dl className="ph-stats">{stats.map(([a,b],i)=><div key={a}><span className="ph-stat-num" aria-hidden>0{i+1}</span><div><dt>{a}</dt><dd>{b}</dd></div></div>)}</dl>
       </div>
     </section>
   )
