@@ -37,14 +37,14 @@ const devopsTopics = [
 ]
 export function Curriculum() {
   return (
-    <section id="curriculum" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <section id="curriculum" className="editorial-section scroll-mt-20 mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
       <SectionHeading title="Your 36-Day Learning Journey" sub="Two connected modules. One working project, from idea to cloud deployment." />
-      <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+      <div className="editorial-phase-grid grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Reveal>
-          <article className="h-full rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-6 shadow-card sm:p-8">
+          <article className="editorial-phase editorial-phase-warm h-full p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-3">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-100 text-amber-700"><Lightbulb size={25} aria-hidden /></span>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">Days 1–6</span>
+              <span className="editorial-kicker text-amber-900">Days 1–6</span>
             </div>
             <h3 className="mt-4 text-2xl font-extrabold text-navy">Hackathon &amp; Product Development</h3>
             <p className="mt-2 text-muted">Learn the hackathon process, generate ideas, plan a product and build a basic application (MVP).</p>
@@ -56,10 +56,10 @@ export function Curriculum() {
         </Reveal>
         <div className="flex items-center justify-center text-brand" aria-hidden="true"><ArrowRight className="rotate-90 md:rotate-0" size={28} /></div>
         <Reveal delay={0.1}>
-          <article className="h-full rounded-3xl border border-brand/20 bg-gradient-to-br from-soft to-white p-6 shadow-card sm:p-8">
+          <article className="editorial-phase editorial-phase-cool h-full p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-3">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand"><Workflow size={25} aria-hidden /></span>
-              <span className="rounded-full bg-brand px-3 py-1 text-sm font-bold text-white">Days 7–36</span>
+              <span className="editorial-kicker text-brand">Days 7–36</span>
             </div>
             <h3 className="mt-4 text-2xl font-extrabold text-navy">DevOps &amp; Cloud Engineering</h3>
             <p className="mt-2 text-muted">Learn industry-relevant tools and practices to containerize, automate, deploy and monitor your application.</p>
@@ -70,7 +70,7 @@ export function Curriculum() {
           </article>
         </Reveal>
       </div>
-      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-soft px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
+      <div className="editorial-program-note mt-5 border-t py-4">
         <div><p className="font-bold text-navy">36 days · Live online · Evening sessions</p><p className="mt-1 text-sm text-muted">6 days of hackathon and 30 days of DevOps &amp; Cloud.</p></div>
       </div>
     </section>
@@ -79,13 +79,13 @@ export function Curriculum() {
 
 export function Technologies() {
   return (
-    <section id="technologies" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section id="technologies" className="editorial-section mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
       <SectionHeading title="DevOps & Cloud Technologies" sub="Phase 2: the core tools used in real software delivery teams." />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="editorial-tech-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {tech.map(([Icon, name, desc], i) => (
           <Reveal key={name} delay={(i % 5) * 0.05}>
-            <div className="h-full rounded-2xl border border-soft bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-soft text-brand"><Icon size={22} /></span>
+            <div className="editorial-tech-item h-full p-5">
+              <span className="mb-3 grid h-10 w-10 place-items-center rounded-lg bg-soft text-brand"><Icon size={22} /></span>
               <h3 className="font-bold text-navy">{name}</h3>
               <p className="mt-1 text-sm text-muted">{desc}</p>
             </div>
@@ -107,17 +107,17 @@ const steps = [
 
 export function Project() {
   return (
-    <section id="project" className="bg-soft/60 py-12 md:py-20">
-      <div className="mx-auto max-w-6xl px-4">
+    <section id="project" className="editorial-section editorial-band py-12 md:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading title="From Idea to a Deployed Product" sub="Build, pitch, containerize, automate and deploy your working application." />
-        <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ol className="editorial-workflow grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map(([Icon, t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <li className="relative h-full rounded-2xl bg-white p-4 shadow-card">
-                <span className="absolute -top-3 left-4 rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold text-white">{i + 1}</span>
-                <Icon className="mb-3 mt-1 text-brand" size={24} />
-                <h3 className="text-sm font-bold text-navy">{t}</h3>
-                <p className="mt-1 text-xs text-muted">{d}</p>
+              <li className="editorial-workflow-step relative h-full pt-4">
+                <span className="editorial-step-index text-xs font-bold">{i + 1}</span>
+                <Icon className="mb-3 mt-3 text-brand" size={24} aria-hidden />
+                <h3 className="font-semibold text-navy">{t}</h3>
+                <p className="mt-1 text-sm text-muted">{d}</p>
               </li>
             </Reveal>
           ))}
@@ -137,13 +137,13 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section id="benefits" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section id="benefits" className="editorial-section mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
       <SectionHeading title="More Than Just Technical Training" />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="editorial-benefit-grid grid sm:grid-cols-2 lg:grid-cols-3">
         {benefits.map(([Icon, t], i) => (
           <Reveal key={t} delay={(i % 3) * 0.05}>
-            <div className="flex items-center gap-4 rounded-2xl border border-soft p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-cyan"><Icon size={22} /></span>
+            <div className="editorial-benefit flex h-full items-center gap-3 py-4 pr-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-soft text-brand"><Icon size={22} /></span>
               <h3 className="font-semibold text-navy">{t}</h3>
             </div>
           </Reveal>
@@ -155,11 +155,11 @@ export function Benefits() {
 
 export function Instructor() {
   return (
-    <section id="instructor" className="bg-soft/60 py-12 md:py-20">
-      <div className="mx-auto grid max-w-4xl items-center gap-8 px-4 md:grid-cols-[220px_1fr]">
+    <section id="instructor" className="editorial-section editorial-band py-12 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-[220px_1fr]">
         <Reveal>
           {/* Replace this placeholder with <img src="/instructor.jpg" alt="Bharath Kumar P." /> */}
-          <div className="mx-auto grid aspect-square w-48 place-items-center rounded-3xl bg-white text-muted shadow-card md:w-full" role="img" aria-label="Instructor photo placeholder">
+          <div className="editorial-instructor mx-auto grid aspect-square w-48 place-items-center text-muted md:w-full" role="img" aria-label="Instructor photo placeholder">
             <User size={64} />
           </div>
         </Reveal>
@@ -183,17 +183,22 @@ const includes = ['36 Days Training (6 + 30)', 'Hackathon & Product Development'
 export function Pricing() {
   const registered = useRegistered()
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section id="pricing" className="editorial-section mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
       <Reveal>
-        <div className="mx-auto max-w-md rounded-3xl border-2 border-brand/20 bg-white p-8 text-center shadow-lift">
+        <div className="editorial-pricing mx-auto grid max-w-4xl gap-6 p-6 md:grid-cols-[1fr_1.2fr] md:gap-10 md:p-9">
+          <div className="editorial-price-info">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">First Batch – Introductory Fee</p>
           <p className="mt-2 text-6xl font-extrabold text-navy">₹999</p>
-          <ul className="my-6 space-y-3 text-left">
+          <p className="mt-3 text-sm text-muted">36 Days Training (6 + 30)</p>
+          <p className="mt-4 text-sm font-medium text-navy">Limited batch size: 25–30 students</p>
+          </div>
+          <div>
+          <ul className="mb-5 space-y-3 text-left">
             {includes.map(i => <li key={i} className="flex items-center gap-3 text-ink"><Check className="shrink-0 text-brand" size={18} />{i}</li>)}
           </ul>
-          <p className="mb-5 rounded-xl bg-soft py-2 text-sm font-medium text-navy">Limited batch size: 25–30 students</p>
           <RegisterButton label="Register to Book Your Seat" paidLabel="Pay ₹999 & Book Your Seat" className="w-full" />
           {!registered && <p className="mt-3 text-xs text-muted">Registration is free. After registering you can pay ₹999 to book your seat.</p>}
+          </div>
         </div>
       </Reveal>
     </section>
@@ -216,16 +221,16 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="bg-soft/60 py-12 md:py-20">
+    <section id="faq" className="editorial-section editorial-band py-12 md:py-20">
       <div className="mx-auto max-w-3xl px-4">
         <SectionHeading title="Frequently Asked Questions" />
-        <div className="space-y-3">
+        <div className="editorial-faq">
           {faqs.map(([q, a], i) => {
             const isOpen = open === i
             return (
-              <div key={q} className="rounded-2xl bg-white shadow-card">
+              <div key={q} className="editorial-faq-item">
                 <h3>
-                  <button className="flex w-full items-center justify-between gap-4 rounded-2xl p-5 text-left font-semibold text-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"
+                  <button className="flex w-full items-center justify-between gap-4 rounded-lg px-1 py-5 text-left font-semibold text-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"
                     aria-expanded={isOpen} aria-controls={`faq-${i}`} id={`faq-btn-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
                     {q}<ChevronDown className={`shrink-0 transition ${isOpen ? 'rotate-180' : ''}`} size={20} />
                   </button>
@@ -235,7 +240,7 @@ export function FAQ() {
                     <motion.div id={`faq-${i}`} role="region" aria-labelledby={`faq-btn-${i}`}
                       initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.2 }} className="overflow-hidden">
-                      <p className="px-5 pb-5 text-muted">{a}</p>
+                      <p className="px-1 pb-5 text-muted">{a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
