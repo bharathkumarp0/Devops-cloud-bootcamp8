@@ -37,7 +37,7 @@ const devopsTopics = [
 ]
 export function Curriculum() {
   return (
-    <section id="curriculum" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-14 md:py-20">
+    <section id="curriculum" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-12 md:py-16">
       <SectionHeading title="Your 36-Day Learning Journey" sub="Two connected modules. One working project, from idea to cloud deployment." />
       <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Reveal>
@@ -79,7 +79,7 @@ export function Curriculum() {
 
 export function Technologies() {
   return (
-    <section id="technologies" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="technologies" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
       <SectionHeading title="DevOps & Cloud Technologies" sub="Phase 2: the core tools used in real software delivery teams." />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {tech.map(([Icon, name, desc], i) => (
@@ -107,7 +107,7 @@ const steps = [
 
 export function Project() {
   return (
-    <section id="project" className="bg-soft/60 py-16 md:py-24">
+    <section id="project" className="bg-soft/60 py-12 md:py-20">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeading title="From Idea to a Deployed Product" sub="Build, pitch, containerize, automate and deploy your working application." />
         <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
@@ -137,7 +137,7 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section id="benefits" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="benefits" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
       <SectionHeading title="More Than Just Technical Training" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {benefits.map(([Icon, t], i) => (
@@ -155,7 +155,7 @@ export function Benefits() {
 
 export function Instructor() {
   return (
-    <section id="instructor" className="bg-soft/60 py-16 md:py-24">
+    <section id="instructor" className="bg-soft/60 py-12 md:py-20">
       <div className="mx-auto grid max-w-4xl items-center gap-8 px-4 md:grid-cols-[220px_1fr]">
         <Reveal>
           {/* Replace this placeholder with <img src="/instructor.jpg" alt="Bharath Kumar P." /> */}
@@ -183,7 +183,7 @@ const includes = ['36 Days Training (6 + 30)', 'Hackathon & Product Development'
 export function Pricing() {
   const registered = useRegistered()
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="pricing" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
       <Reveal>
         <div className="mx-auto max-w-md rounded-3xl border-2 border-brand/20 bg-white p-8 text-center shadow-lift">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">First Batch – Introductory Fee</p>
@@ -216,7 +216,7 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="bg-soft/60 py-16 md:py-24">
+    <section id="faq" className="bg-soft/60 py-12 md:py-20">
       <div className="mx-auto max-w-3xl px-4">
         <SectionHeading title="Frequently Asked Questions" />
         <div className="space-y-3">

@@ -15,7 +15,7 @@ export default function DemoPreview() {
   const registered = useRegistered()
 
   return (
-    <section id="demo-preview" className="bg-soft/60 py-16 md:py-24" aria-labelledby="demo-heading">
+    <section id="demo-preview" className="bg-soft/60 py-12 md:py-20" aria-labelledby="demo-heading">
       <div className="mx-auto max-w-6xl px-4">
         <div className="text-center">
           <p className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand shadow-card">Free practical demo</p>

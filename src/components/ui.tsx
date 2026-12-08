@@ -51,7 +51,7 @@ export function RegisterButton({ label = 'Register Now', paidLabel = 'Pay & Book
 
 export function SectionHeading({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
       <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">{title}</h2>
       {sub && <p className="mt-3 text-muted">{sub}</p>}
     </div>

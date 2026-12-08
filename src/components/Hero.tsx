@@ -21,7 +21,7 @@ function HeroVisual() {
 export default function Hero() {
   return (
     <section id="top" className="bg-gradient-to-b from-soft/70 to-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:py-20 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:py-16 lg:grid-cols-2">
         <Reveal>
           <p className="mb-3 inline-block rounded-full bg-soft px-3 py-1 text-sm font-semibold text-brand">College Skill Development Program</p>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl">
@@ -31,14 +31,14 @@ export default function Hero() {
           <p className="mt-4 max-w-xl text-lg text-muted">
             Ideate, build and pitch a working MVP in six days, then learn to containerize, automate, deploy and monitor it with 30 days of practical DevOps and cloud training.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <RegisterButton />
             <a href="#demo-preview" className="inline-flex items-center justify-center gap-2 rounded-xl bg-soft px-6 py-3 font-semibold text-navy transition hover:bg-brand/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50">
               <Play size={18} aria-hidden /> Watch Free Practical Demo
             </a>
             <a href="#curriculum" className="inline-flex items-center justify-center rounded-xl border border-brand/30 px-6 py-3 font-semibold text-brand transition hover:bg-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50">Explore Curriculum</a>
           </div>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map(([a, b]) => (
               <div key={a} className="rounded-2xl bg-white p-3 shadow-card">
                 <dt className="font-bold text-navy">{a}</dt><dd className="text-xs text-muted">{b}</dd>

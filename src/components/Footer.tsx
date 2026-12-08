@@ -7,7 +7,7 @@ export default function Footer({ base = '' }: { base?: string }) {
 
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
 
         {/* Bootcamp Information */}
         <div>
