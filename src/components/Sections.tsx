@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Terminal, GitBranch, Container, Workflow, Cog, Ship, Cloud, Layers, Wrench, Boxes, Code2, Github, Rocket,
-  Video, Hammer, Users, FileText, Briefcase, Check, ChevronDown, Linkedin, User } from 'lucide-react'
+  Video, Hammer, Users, FileText, Briefcase, Check, ChevronDown, Linkedin, User, Lightbulb, ArrowRight, Presentation, Activity } from 'lucide-react'
 import { Reveal, RegisterButton, SectionHeading } from './ui'
 import { LINKS } from '../config'
 import { useRegistered } from '../lib/registration'
@@ -17,12 +17,71 @@ const tech = [
   [Cloud, 'AWS', 'Core cloud services for hosting applications.'],
   [Layers, 'Terraform', 'Define infrastructure as code.'],
   [Wrench, 'Ansible', 'Automate configuration and server setup.'],
+  [Activity, 'Monitoring & Troubleshooting', 'Observe application health, inspect logs and diagnose issues.'],
 ] as const
+
+
+const hackathonTopics = [
+  'Hackathon preparation & participation',
+  'Idea generation & problem solving',
+  'Frontend, backend & application workflow',
+  'Product planning and basic MVP development',
+  'Project pitch & presentation',
+]
+const devopsTopics = [
+  'Linux, Git & GitHub',
+  'Docker, CI/CD & Jenkins',
+  'Kubernetes & AWS cloud',
+  'Terraform & Ansible',
+  'Application deployment & monitoring',
+]
+export function Curriculum() {
+  return (
+    <section id="curriculum" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <SectionHeading title="Your 36-Day Learning Journey" sub="Two connected modules. One working project, from idea to cloud deployment." />
+      <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <Reveal>
+          <article className="h-full rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-6 shadow-card sm:p-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-100 text-amber-700"><Lightbulb size={25} aria-hidden /></span>
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">Days 1–6</span>
+            </div>
+            <h3 className="mt-4 text-2xl font-extrabold text-navy">Hackathon &amp; Product Development</h3>
+            <p className="mt-2 text-muted">Learn the hackathon process, generate ideas, plan a product and build a basic application (MVP).</p>
+            <ul className="mt-5 space-y-3 text-sm text-ink">
+              {hackathonTopics.map(topic => <li key={topic} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-amber-700" size={17} aria-hidden />{topic}</li>)}
+            </ul>
+            <p className="mt-5 border-t border-amber-200 pt-4 text-sm font-semibold text-amber-900">Outcome: a working MVP and project pitch.</p>
+          </article>
+        </Reveal>
+        <div className="flex items-center justify-center text-brand" aria-hidden="true"><ArrowRight className="rotate-90 md:rotate-0" size={28} /></div>
+        <Reveal delay={0.1}>
+          <article className="h-full rounded-3xl border border-brand/20 bg-gradient-to-br from-soft to-white p-6 shadow-card sm:p-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand"><Workflow size={25} aria-hidden /></span>
+              <span className="rounded-full bg-brand px-3 py-1 text-sm font-bold text-white">Days 7–36</span>
+            </div>
+            <h3 className="mt-4 text-2xl font-extrabold text-navy">DevOps &amp; Cloud Engineering</h3>
+            <p className="mt-2 text-muted">Learn industry-relevant tools and practices to containerize, automate, deploy and monitor your application.</p>
+            <ul className="mt-5 space-y-3 text-sm text-ink">
+              {devopsTopics.map(topic => <li key={topic} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-brand" size={17} aria-hidden />{topic}</li>)}
+            </ul>
+            <p className="mt-5 border-t border-brand/20 pt-4 text-sm font-semibold text-navy">Outcome: a working application deployed on the cloud.</p>
+          </article>
+        </Reveal>
+      </div>
+      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-soft px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
+        <div><p className="font-bold text-navy">36 days · Live online · Evening sessions</p><p className="mt-1 text-sm text-muted">6 days of hackathon and 30 days of DevOps &amp; Cloud.</p></div>
+        <a href="/Hackathon-to-DevOps-Bootcamp-Syllabus.pdf" download className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-brand/30 bg-white px-4 py-3 text-sm font-semibold text-brand hover:bg-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"><FileText size={18} aria-hidden /> Download programme syllabus</a>
+      </div>
+    </section>
+  )
+}
 
 export function Technologies() {
   return (
     <section id="technologies" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-      <SectionHeading title="Technologies You Will Learn" sub="The core tools used in real software delivery teams." />
+      <SectionHeading title="DevOps & Cloud Technologies" sub="Phase 2: the core tools used in real software delivery teams." />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {tech.map(([Icon, name, desc], i) => (
           <Reveal key={name} delay={(i % 5) * 0.05}>
@@ -39,7 +98,7 @@ export function Technologies() {
 }
 
 const steps = [
-  [Code2, 'Application Development', 'Start with a simple web application.'],
+  [Code2, 'MVP Development', 'Start with the application built during the hackathon module.'],
   [GitBranch, 'GitHub', 'Store code and manage versions.'],
   [Container, 'Docker', 'Containerize the app for consistent runs.'],
   [Workflow, 'Jenkins / GitHub Actions', 'Automate build, test and deploy.'],
@@ -51,7 +110,7 @@ export function Project() {
   return (
     <section id="project" className="bg-soft/60 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Not Just Theory. Build Real Projects." sub="Build, Containerize, Automate and Deploy a Web Application." />
+        <SectionHeading title="From Idea to a Deployed Product" sub="Build, pitch, containerize, automate and deploy your working application." />
         <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
           {steps.map(([Icon, t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
@@ -64,14 +123,15 @@ export function Project() {
             </Reveal>
           ))}
         </ol>
-        <p className="mt-8 text-center text-sm text-muted">You implement this workflow step by step during the course.</p>
+        <p className="mt-8 text-center text-sm text-muted">Continue the same project across both phases, applying deployment and monitoring practices as you learn.</p>
       </div>
     </section>
   )
 }
 
 const benefits = [
-  [Video, 'Daily Live Interactive Classes'], [Hammer, 'Hands-on Practical Sessions'],
+  [Video, 'Live Evening Interactive Classes'], [Hammer, 'Hands-on Practical Sessions'],
+  [Lightbulb, 'Hackathon Preparation & Problem Solving'], [Presentation, 'Project Pitch & Presentation'],
   [Boxes, 'Real-World Project Implementation'], [Users, 'Individual Doubt-Clearing Support'],
   [FileText, 'Resume & GitHub Profile Guidance'], [Briefcase, 'Interview Preparation & Soft Skills'],
 ] as const
@@ -119,7 +179,7 @@ export function Instructor() {
   )
 }
 
-const includes = ['30 Days Training', 'Daily Live Classes', 'Hands-on Project', 'Individual Doubt Support', 'Resume Guidance', 'Interview Preparation']
+const includes = ['36 Days Training (6 + 30)', 'Hackathon & Product Development', 'Live Evening Classes', 'Hands-on Project', 'Individual Doubt Support', 'Resume Guidance', 'Interview Preparation']
 
 export function Pricing() {
   const registered = useRegistered()
@@ -142,10 +202,12 @@ export function Pricing() {
 }
 
 const faqs = [
-  ['Who can join?', 'Engineering students, final-year students, fresh graduates and beginners interested in DevOps and Cloud.'],
+  ['Who can join?', 'Engineering students, final-year students, fresh graduates and beginners interested in hackathons, product development, DevOps and Cloud.'],
+  ['How long is the bootcamp?', '36 days in total: Days 1–6 cover Hackathon & Product Development; Days 7–36 cover DevOps & Cloud Engineering.'],
+  ['What happens in the hackathon module?', 'Learn hackathon preparation, identify problems, generate ideas, plan and build a basic working MVP, then pitch your project.'],
   ['Is prior DevOps experience required?', 'No. The course starts from the fundamentals and builds up step by step.'],
-  ['Are classes live?', 'Yes. Classes are conducted live online, with room for questions and interaction.'],
-  ['Will practical projects be included?', 'Yes. You build, containerize, automate and deploy a web application during the course.'],
+  ['Are classes live?', 'Yes. Classes are live, instructor-led online evening sessions, with room for questions and interaction.'],
+  ['Will practical projects be included?', 'Yes. You build and present a basic working application in the hackathon module, then containerize, automate, deploy and monitor it during the DevOps module.'],
   ['How can I clear my doubts?', 'Ask during live sessions, and get individual doubt-clearing support.'],
   ['What is the course fee?', 'The first batch introductory fee is ₹999.'],
   ['How do I book my seat?', 'Register on this website first (it is free). After registering, the Register buttons change to "Pay & Book Your Seat", which you use to pay the ₹999 fee and confirm your seat.'],

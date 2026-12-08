@@ -37,7 +37,7 @@ function Header() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4" aria-label="Main">
         <a href="/" className="flex items-center gap-2 font-bold text-navy">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-navy text-cyan"><Terminal size={18} /></span>
-          <span className="hidden sm:inline">DevOps &amp; Cloud Bootcamp</span>
+          <span className="hidden sm:inline">Hackathon to DevOps &amp; Cloud Bootcamp</span>
         </a>
         <div className="flex items-center gap-5 text-sm font-medium">
           <a href="/profile" className="text-muted hover:text-brand">My Profile</a>
@@ -55,7 +55,7 @@ export default function DemoPage() {
   const [signIn, setSignIn] = useState(false)
 
   useEffect(() => {
-    document.title = 'Free Practical Demo – DevOps & Cloud Engineering Bootcamp'
+    document.title = 'Free Practical Demo – Hackathon to DevOps & Cloud Engineering Bootcamp'
     setMeta('description', 'Recorded practical demo of Docker, Jenkins CI/CD, Kubernetes and AWS for registered students.')
     setMeta('robots', 'noindex, nofollow') // members-only page: keep it out of search results
   }, [])
@@ -158,15 +158,16 @@ export default function DemoPage() {
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <div className="rounded-2xl bg-white p-6 shadow-card">
                 <h2 className="text-lg font-bold text-navy">Bootcamp syllabus</h2>
-                <p className="mt-1 text-sm text-muted">The full 30-day curriculum, tools and project outline as a PDF.</p>
+                <p className="mt-1 text-sm text-muted">The updated 36-day programme overview, from hackathon and MVP development to cloud deployment.</p>
                 <a href={DEMO.syllabusUrl} download className="mt-4 inline-flex items-center gap-2 rounded-xl border border-brand/30 px-5 py-2.5 font-semibold text-brand transition hover:bg-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50">
-                  <Download size={18} aria-hidden /> Download syllabus (PDF)
+                  <Download size={18} aria-hidden /> Download 36-day syllabus (PDF)
                 </a>
+                <a href={DEMO.devopsSyllabusUrl} download className="mt-3 block text-sm font-semibold text-brand underline">Detailed 30-day DevOps module syllabus (PDF)</a>
               </div>
               <div className="rounded-2xl bg-navy p-6 text-white shadow-lift">
                 <h2 className="text-lg font-bold">Ready to build this yourself?</h2>
                 <p className="mt-1 text-sm text-white/80">
-                  The paid bootcamp is 30 days of live, instructor-led online classes with a hands-on project. First batch fee ₹999, limited to 25–30 students.
+                  The paid bootcamp includes 6 days of Hackathon & Product Development and 30 days of DevOps & Cloud Engineering, taught in live online evening sessions. First batch fee ₹999, limited to 25–30 students.
                 </p>
                 <RegisterButton label="Register Now" paidLabel="Pay ₹999 & Book Your Seat" variant="light" className="mt-4 w-full sm:w-auto" />
                 <p className="mt-3 text-xs text-white/70">Watching the free demo does not enroll you. Your seat is booked only after payment.</p>

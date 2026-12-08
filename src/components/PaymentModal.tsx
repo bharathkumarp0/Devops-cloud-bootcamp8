@@ -78,7 +78,7 @@ export default function PaymentModal({ open, onClose }: { open: boolean; onClose
     if (!Rzp) { lock.current = false; setBusy(''); setError('The payment window is not available. Please try again.'); return }
     const rz = new Rzp({
       key: o.order.keyId, amount: o.order.amount, currency: o.order.currency, order_id: o.order.orderId,
-      name: 'DevOps & Cloud Bootcamp', description: o.order.description || '30-day live bootcamp', prefill: o.order.prefill, theme: { color: '#1769C2' },
+      name: 'Hackathon to DevOps & Cloud Bootcamp', description: '36-day live bootcamp (6 + 30 days)', prefill: o.order.prefill, theme: { color: '#1769C2' },
       handler: (resp) => { void confirm(token, resp) },
       modal: { ondismiss: () => { if (!lock.current || busy !== 'confirm') { lock.current = false; setBusy('') } }, confirm_close: true },
     })
@@ -132,7 +132,7 @@ export default function PaymentModal({ open, onClose }: { open: boolean; onClose
         {view.s === 'ready' && !paid && (
           <div className="mt-4">
             <div className="rounded-2xl bg-soft p-4 text-center"><p className="text-sm text-muted">Bootcamp fee</p><p className="text-4xl font-extrabold text-navy">₹{fee}</p>
-              <p className="mt-1 text-xs text-muted">30-day live online bootcamp</p></div>
+              <p className="mt-1 text-xs text-muted">36-day live online bootcamp · 6 + 30 days</p></div>
             {mode === 'test' && <p className="mt-3 rounded-lg bg-amber-50 p-2 text-center text-xs font-semibold text-amber-800">TEST MODE: no real money is charged.</p>}
             {error && <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-800"><AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden />{error}</p>}
             <button type="button" onClick={() => void start()} disabled={busy !== ''}

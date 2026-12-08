@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2855 >>
+stream
+1 1 1 rg 0 0 595 842 re f
+0.09 0.41 0.76 rg 0 824 595 18 re f
+0.09 0.41 0.76 rg BT /F2 10 Tf 1 0 0 1 40 792 Tm (COLLEGE SKILL DEVELOPMENT PROGRAM) Tj ET
+0.06 0.16 0.32 rg BT /F2 23 Tf 1 0 0 1 40 756 Tm (Hackathon to DevOps & Cloud) Tj ET
+0.06 0.16 0.32 rg BT /F2 23 Tf 1 0 0 1 40 728 Tm (Engineering Bootcamp) Tj ET
+0.09 0.41 0.76 rg BT /F1 13 Tf 1 0 0 1 40 698 Tm (From an Idea to a Deployed Product) Tj ET
+0.29 0.36 0.45 rg BT /F1 11 Tf 1 0 0 1 40 670 Tm (36 days | Live instructor-led online sessions | Evening) Tj ET
+1 0.96 0.86 rg 40 493 515 154 re f
+0.60 0.35 0.04 rg BT /F2 11 Tf 1 0 0 1 56 625 Tm (DAYS 1-6 | HACKATHON & PRODUCT DEVELOPMENT) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 601 Tm (- Hackathon preparation and participation) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 581 Tm (- Idea generation and problem solving) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 561 Tm (- Frontend, backend and application workflow) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 541 Tm (- Plan and build a basic working application \(MVP\)) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 521 Tm (- Project pitch and presentation) Tj ET
+0.90 0.96 1 rg 40 263 515 210 re f
+0.09 0.41 0.76 rg BT /F2 11 Tf 1 0 0 1 56 451 Tm (DAYS 7-36 | DEVOPS & CLOUD ENGINEERING) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 427 Tm (- Linux, Git and GitHub) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 407 Tm (- Docker and containerization) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 387 Tm (- CI/CD with Jenkins and GitHub Actions) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 367 Tm (- Kubernetes container orchestration) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 347 Tm (- Cloud with AWS) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 327 Tm (- Infrastructure as Code with Terraform) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 307 Tm (- Configuration management with Ansible) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 287 Tm (- Application deployment, monitoring and troubleshooting) Tj ET
+0.06 0.16 0.32 rg BT /F2 13 Tf 1 0 0 1 40 231 Tm (PROGRAM HIGHLIGHTS) Tj ET
+0.29 0.36 0.45 rg BT /F1 11 Tf 1 0 0 1 40 208 Tm (Hands-on learning | Real-world project | Industry tools and practices) Tj ET
+0.29 0.36 0.45 rg BT /F1 11 Tf 1 0 0 1 40 189 Tm (Project pitch and presentation) Tj ET
+0.91 0.96 1 rg 40 91 515 74 re f
+0.09 0.41 0.76 rg BT /F2 12 Tf 1 0 0 1 56 143 Tm (FINAL OUTCOME) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 123 Tm (Build a working application and deploy it on the cloud using) Tj ET
+0.06 0.16 0.32 rg BT /F1 11 Tf 1 0 0 1 56 107 Tm (industry-standard DevOps practices.) Tj ET
+0.29 0.36 0.45 rg BT /F1 9 Tf 1 0 0 1 40 64 Tm (Programme overview | Detailed 30-day DevOps syllabus available separately.) Tj ET
+0.29 0.36 0.45 rg BT /F1 9 Tf 1 0 0 1 40 48 Tm (Contact: devopscloudbootcamp8@gmail.com) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003157 00000 n 
+0000003227 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3302
+%%EOF

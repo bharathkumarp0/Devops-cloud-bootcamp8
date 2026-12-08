@@ -204,7 +204,7 @@ export function RegistrationModal({ open, onClose }: { open: boolean; onClose: (
             className="rounded-lg p-2 text-muted hover:bg-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50 disabled:opacity-50"><X size={20} /></button>
         </div>
         <RegistrationForm idPrefix="modal" redirectTo="/demo" autoFocus onBusyChange={setBusy}
-          intro="The full demo is a recorded walkthrough. The paid bootcamp itself is live and instructor-led." />
+          intro="The free demo is a recorded DevOps walkthrough. The 36-day paid bootcamp includes a six-day hackathon module and 30 days of live, instructor-led DevOps and cloud training." />
       </div>
     </div>
   )

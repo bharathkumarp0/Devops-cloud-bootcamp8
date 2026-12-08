@@ -12,11 +12,11 @@ export default function Footer({ base = '' }: { base?: string }) {
         {/* Bootcamp Information */}
         <div>
           <p className="font-bold">
-            DevOps &amp; Cloud Engineering – Practical Bootcamp
+            Hackathon to DevOps &amp; Cloud Engineering Bootcamp
           </p>
 
           <p className="mt-2 text-sm text-white/70">
-            Practical training in DevOps and Cloud Engineering.
+            36 days of practical learning: hackathon, product development, DevOps and cloud engineering.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export default function Footer({ base = '' }: { base?: string }) {
         </a>
 
         <p className="mt-2">
-          © {new Date().getFullYear()} DevOps Cloud Bootcamp. All rights reserved.
+          © {new Date().getFullYear()} Hackathon to DevOps &amp; Cloud Bootcamp. All rights reserved.
         </p>
       </div>
     </footer>

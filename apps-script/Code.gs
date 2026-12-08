@@ -590,8 +590,8 @@ function requestLogin_(b) {
     try {
     MailApp.sendEmail({
       to: email,
-      subject: 'Your sign-in code for the DevOps & Cloud Bootcamp',
-      body: 'Your sign-in code is ' + code + '.\n\nIt works for 10 minutes. If you did not ask for it, you can ignore this email.\n\nDevOps & Cloud Engineering - Practical Bootcamp'
+      subject: 'Your sign-in code for the Hackathon to DevOps & Cloud Bootcamp',
+      body: 'Your sign-in code is ' + code + '.\n\nIt works for 10 minutes. If you did not ask for it, you can ignore this email.\n\nHackathon to DevOps & Cloud Engineering Bootcamp'
     });
     } catch (err) {
       console.error('Could not send sign-in email: ' + (err && err.message ? err.message : err)); // see Apps Script > Executions
@@ -763,7 +763,7 @@ function createPaymentOrder_(b) {
   }
   return {
     ok: true, keyId: keys.id, mode: keys.mode, orderId: order.id, amount: paise, currency: 'INR',
-    description: '30-day live DevOps & Cloud bootcamp',
+    description: '36-day live Hackathon to DevOps & Cloud bootcamp (6 + 30 days)',
     prefill: { name: r.o['Student name'], email: r.o['Email'], contact: '+91' + r.o['WhatsApp'] }
   };
 }
