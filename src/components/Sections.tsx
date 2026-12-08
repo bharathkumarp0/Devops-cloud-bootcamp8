@@ -72,7 +72,6 @@ export function Curriculum() {
       </div>
       <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-soft px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
         <div><p className="font-bold text-navy">36 days · Live online · Evening sessions</p><p className="mt-1 text-sm text-muted">6 days of hackathon and 30 days of DevOps &amp; Cloud.</p></div>
-        <a href="/Hackathon-to-DevOps-Bootcamp-Syllabus.pdf" download className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-brand/30 bg-white px-4 py-3 text-sm font-semibold text-brand hover:bg-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"><FileText size={18} aria-hidden /> Download programme syllabus</a>
       </div>
     </section>
   )
