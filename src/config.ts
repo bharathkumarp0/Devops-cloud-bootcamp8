@@ -16,8 +16,8 @@ export const DEMO = {
   apiUrl: String(env.VITE_DEMO_API_URL ?? '').trim(),               // Apps Script web app URL (ends in /exec)
   previewVideoUrl: String(env.VITE_PREVIEW_VIDEO_URL ?? '').trim(), // public 2-3 minute preview (mp4/webm, YouTube or Vimeo)
   previewPosterUrl: String(env.VITE_PREVIEW_POSTER_URL ?? '').trim(), // optional thumbnail image
-  syllabusUrl: '/Hackathon-to-DevOps-Bootcamp-Syllabus.pdf',
-  devopsSyllabusUrl: '/DevOps-Cloud-Bootcamp-Syllabus.pdf',
+  syllabusUrl: '/Bootcamp_Syllabus_Academic_Edition.pdf',
+  
 }
 
 export type DemoChapter = { key: 'docker' | 'jenkins' | 'kubernetes' | 'aws'; title: string; desc: string; start?: number }
