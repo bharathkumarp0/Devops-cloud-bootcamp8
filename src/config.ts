@@ -17,6 +17,7 @@ export const DEMO = {
   previewVideoUrl: String(env.VITE_PREVIEW_VIDEO_URL ?? '').trim(), // public 2-3 minute preview (mp4/webm, YouTube or Vimeo)
   previewPosterUrl: String(env.VITE_PREVIEW_POSTER_URL ?? '').trim(), // optional thumbnail image
   syllabusUrl: '/Bootcamp_Syllabus_Academic_Edition.pdf',
+  devopsSyllabusUrl: '/Bootcamp_Syllabus_Academic_Edition.pdf',
   
 }
 
