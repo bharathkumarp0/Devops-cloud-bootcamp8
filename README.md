@@ -1,4 +1,6 @@
-# DevOps & Cloud Engineering – Practical Bootcamp (landing page)
+# Hackathon to DevOps & Cloud Engineering Bootcamp (landing page)
+
+36 days: 6 days Hackathon & Product Development, followed by 30 days DevOps & Cloud Engineering. Live online evening sessions.
 
 React + TypeScript + Vite + Tailwind CSS + Framer Motion + Lucide.
 

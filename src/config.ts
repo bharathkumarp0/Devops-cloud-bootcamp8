@@ -3,7 +3,7 @@
 export const HERO_IMAGE = '/hero.jpg'
 export const LINKS = { linkedin: '', github: '', email: 'devopscloudbootcamp8@gmail.com', whatsapp: '' }
 export const NAV = [
-  ['Free Demo', '#demo-preview'], ['Technologies', '#technologies'], ['Project', '#project'], ['Benefits', '#benefits'],
+  ['Curriculum', '#curriculum'], ['Free Demo', '#demo-preview'], ['Project', '#project'], ['Benefits', '#benefits'],
   ['Instructor', '#instructor'], ['Pricing', '#pricing'], ['FAQ', '#faq'],
 ] as const
 
@@ -16,7 +16,8 @@ export const DEMO = {
   apiUrl: String(env.VITE_DEMO_API_URL ?? '').trim(),               // Apps Script web app URL (ends in /exec)
   previewVideoUrl: String(env.VITE_PREVIEW_VIDEO_URL ?? '').trim(), // public 2-3 minute preview (mp4/webm, YouTube or Vimeo)
   previewPosterUrl: String(env.VITE_PREVIEW_POSTER_URL ?? '').trim(), // optional thumbnail image
-  syllabusUrl: '/DevOps-Cloud-Bootcamp-Syllabus.pdf',
+  syllabusUrl: '/Hackathon-to-DevOps-Bootcamp-Syllabus.pdf',
+  devopsSyllabusUrl: '/DevOps-Cloud-Bootcamp-Syllabus.pdf',
 }
 
 export type DemoChapter = { key: 'docker' | 'jenkins' | 'kubernetes' | 'aws'; title: string; desc: string; start?: number }

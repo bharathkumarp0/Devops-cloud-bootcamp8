@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Terminal, GitBranch, Container, Workflow, Cog, Ship, Cloud, Layers, Wrench, Boxes, Code2, Github, Rocket,
-  Video, Hammer, Users, FileText, Briefcase, Check, ChevronDown, Linkedin, User } from 'lucide-react'
+  Video, Hammer, Users, FileText, Briefcase, Check, ChevronDown, Linkedin, User, Lightbulb, ArrowRight, Presentation, Activity } from 'lucide-react'
 import { Reveal, RegisterButton, SectionHeading } from './ui'
 import { LINKS } from '../config'
 import { useRegistered } from '../lib/registration'
@@ -17,29 +17,96 @@ const tech = [
   [Cloud, 'AWS', 'Core cloud services for hosting applications.'],
   [Layers, 'Terraform', 'Define infrastructure as code.'],
   [Wrench, 'Ansible', 'Automate configuration and server setup.'],
+  [Activity, 'Monitoring & Troubleshooting', 'Observe application health, inspect logs and diagnose issues.'],
 ] as const
 
-export function Technologies() {
+
+const hackathonTopics = [
+  'Hackathon preparation & participation',
+  'Idea generation & problem solving',
+  'Frontend, backend & application workflow',
+  'Product planning and basic MVP development',
+  'Project pitch & presentation',
+]
+const devopsTopics = [
+  'Linux, Git & GitHub',
+  'Docker, CI/CD & Jenkins',
+  'Kubernetes & AWS cloud',
+  'Terraform & Ansible',
+  'Application deployment & monitoring',
+]
+export function Curriculum() {
+  const [expanded, setExpanded] = useState<[boolean, boolean]>([true, true])
+  const toggle = (index: number) => setExpanded(prev => index === 0 ? [!prev[0], prev[1]] : [prev[0], !prev[1]])
   return (
-    <section id="technologies" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-      <SectionHeading title="Technologies You Will Learn" sub="The core tools used in real software delivery teams." />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {tech.map(([Icon, name, desc], i) => (
+    <section id="curriculum" className="ph-section ph-container scroll-mt-20 py-12 md:py-16">
+      <SectionHeading title="Your 36-Day Learning Journey" sub="Two connected modules. One working project, from idea to cloud deployment." />
+      <div className="ph-course-track" aria-label="36 day curriculum: 6 days hackathon, 30 days DevOps"><span>06 days</span><span>30 days</span></div>
+      <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <Reveal>
+          <article className="ph-phase ph-phase-peach h-full p-6 sm:p-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-100 text-amber-700"><Lightbulb size={25} aria-hidden /></span>
+              <span className="ph-day-label rounded-full px-3 py-1 text-sm font-bold">Days 1–6</span>
+            </div>
+            <h3 className="mt-4 text-2xl font-extrabold text-navy">Hackathon &amp; Product Development</h3>
+            <p className="mt-2 text-muted">Learn the hackathon process, generate ideas, plan a product and build a basic application (MVP).</p>
+            <button type="button" className="ph-disclosure" onClick={()=>toggle(0)} aria-expanded={expanded[0]} aria-controls="hackathon-topics">Explore module topics <ChevronDown size={18} className={expanded[0] ? "rotate-180" : ""} aria-hidden/></button>
+            <ul id="hackathon-topics" hidden={!expanded[0]} className="mt-4 space-y-3 text-sm text-ink">
+              {hackathonTopics.map(topic => <li key={topic} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-amber-700" size={17} aria-hidden />{topic}</li>)}
+            </ul>
+            <p className="mt-5 border-t border-amber-200 pt-4 text-sm font-semibold text-amber-900">Outcome: a working MVP and project pitch.</p>
+          </article>
+        </Reveal>
+        <div className="flex items-center justify-center text-brand" aria-hidden="true"><ArrowRight className="rotate-90 md:rotate-0" size={28} /></div>
+        <Reveal delay={0.1}>
+          <article className="ph-phase ph-phase-lavender h-full p-6 sm:p-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand"><Workflow size={25} aria-hidden /></span>
+              <span className="ph-day-label rounded-full px-3 py-1 text-sm font-bold">Days 7–36</span>
+            </div>
+            <h3 className="mt-4 text-2xl font-extrabold text-navy">DevOps &amp; Cloud Engineering</h3>
+            <p className="mt-2 text-muted">Learn industry-relevant tools and practices to containerize, automate, deploy and monitor your application.</p>
+            <button type="button" className="ph-disclosure" onClick={()=>toggle(1)} aria-expanded={expanded[1]} aria-controls="devops-topics">Explore module topics <ChevronDown size={18} className={expanded[1] ? "rotate-180" : ""} aria-hidden/></button>
+            <ul id="devops-topics" hidden={!expanded[1]} className="mt-4 space-y-3 text-sm text-ink">
+              {devopsTopics.map(topic => <li key={topic} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-brand" size={17} aria-hidden />{topic}</li>)}
+            </ul>
+            <p className="mt-5 border-t border-brand/20 pt-4 text-sm font-semibold text-navy">Outcome: a working application deployed on the cloud.</p>
+          </article>
+        </Reveal>
+      </div>
+      <div className="ph-course-note mt-5 flex flex-col gap-3 rounded-xl px-5 py-4 sm:flex-row sm:items-center">
+        <div><p className="font-bold text-navy">36 days · Live online · Evening sessions</p><p className="mt-1 text-sm text-muted">6 days of hackathon and 30 days of DevOps &amp; Cloud.</p></div>
+      </div>
+    </section>
+  )
+}
+
+const techGroups = { All: [0,1,2,3,4,5,6,7,8,9,10], Foundations: [0,1], Delivery: [2,3,4,5], Cloud: [6,7,8,9,10] } as const
+export function Technologies() {
+  const [group, setGroup] = useState<keyof typeof techGroups>("All")
+  const visible: readonly number[] = techGroups[group]
+  return (
+    <section id="technologies" className="ph-section ph-container py-12 md:py-20">
+      <SectionHeading title="DevOps & Cloud Technologies" sub="Phase 2: the core tools used in real software delivery teams." />
+      <div className="ph-filters" role="group" aria-label="Filter technologies">{(Object.keys(techGroups) as Array<keyof typeof techGroups>).map(key=><button type="button" key={key} aria-pressed={group===key} onClick={()=>setGroup(key)}>{key}</button>)}</div>
+      <div className="ph-tech-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tech.map(([Icon, name, desc], i) => visible.includes(i) ? (
           <Reveal key={name} delay={(i % 5) * 0.05}>
-            <div className="h-full rounded-2xl border border-soft bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-soft text-brand"><Icon size={22} /></span>
+            <div className="ph-tool h-full rounded-xl p-5">
+              <span className="ph-tool-icon mb-3 grid h-11 w-11 place-items-center rounded-xl"><Icon size={22} /></span>
               <h3 className="font-bold text-navy">{name}</h3>
               <p className="mt-1 text-sm text-muted">{desc}</p>
             </div>
           </Reveal>
-        ))}
+        ) : null)}
       </div>
     </section>
   )
 }
 
 const steps = [
-  [Code2, 'Application Development', 'Start with a simple web application.'],
+  [Code2, 'MVP Development', 'Start with the application built during the hackathon module.'],
   [GitBranch, 'GitHub', 'Store code and manage versions.'],
   [Container, 'Docker', 'Containerize the app for consistent runs.'],
   [Workflow, 'Jenkins / GitHub Actions', 'Automate build, test and deploy.'],
@@ -49,42 +116,43 @@ const steps = [
 
 export function Project() {
   return (
-    <section id="project" className="bg-soft/60 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Not Just Theory. Build Real Projects." sub="Build, Containerize, Automate and Deploy a Web Application." />
-        <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+    <section id="project" className="ph-section ph-band py-12 md:py-20">
+      <div className="ph-container">
+        <SectionHeading title="From Idea to a Deployed Product" sub="Build, pitch, containerize, automate and deploy your working application." />
+        <ol className="ph-project-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map(([Icon, t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <li className="relative h-full rounded-2xl bg-white p-4 shadow-card">
-                <span className="absolute -top-3 left-4 rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold text-white">{i + 1}</span>
+              <li className="ph-project-step relative h-full rounded-xl bg-white p-5">
+                <span className="ph-step-number absolute right-4 top-4 text-xs font-bold">{i + 1}</span>
                 <Icon className="mb-3 mt-1 text-brand" size={24} />
-                <h3 className="text-sm font-bold text-navy">{t}</h3>
-                <p className="mt-1 text-xs text-muted">{d}</p>
+                <h3 className="font-bold text-navy">{t}</h3>
+                <p className="mt-1 text-sm text-muted">{d}</p>
               </li>
             </Reveal>
           ))}
         </ol>
-        <p className="mt-8 text-center text-sm text-muted">You implement this workflow step by step during the course.</p>
+        <p className="mt-8 text-center text-sm text-muted">Continue the same project across both phases, applying deployment and monitoring practices as you learn.</p>
       </div>
     </section>
   )
 }
 
 const benefits = [
-  [Video, 'Daily Live Interactive Classes'], [Hammer, 'Hands-on Practical Sessions'],
+  [Video, 'Live Evening Interactive Classes'], [Hammer, 'Hands-on Practical Sessions'],
+  [Lightbulb, 'Hackathon Preparation & Problem Solving'], [Presentation, 'Project Pitch & Presentation'],
   [Boxes, 'Real-World Project Implementation'], [Users, 'Individual Doubt-Clearing Support'],
   [FileText, 'Resume & GitHub Profile Guidance'], [Briefcase, 'Interview Preparation & Soft Skills'],
 ] as const
 
 export function Benefits() {
   return (
-    <section id="benefits" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="benefits" className="ph-section ph-container py-12 md:py-20">
       <SectionHeading title="More Than Just Technical Training" />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="ph-benefits grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map(([Icon, t], i) => (
           <Reveal key={t} delay={(i % 3) * 0.05}>
-            <div className="flex items-center gap-4 rounded-2xl border border-soft p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-cyan"><Icon size={22} /></span>
+            <div className="ph-benefit flex h-full flex-col items-start gap-3 rounded-xl p-5">
+              <span className="ph-benefit-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl"><Icon size={22} /></span>
               <h3 className="font-semibold text-navy">{t}</h3>
             </div>
           </Reveal>
@@ -96,11 +164,11 @@ export function Benefits() {
 
 export function Instructor() {
   return (
-    <section id="instructor" className="bg-soft/60 py-16 md:py-24">
+    <section id="instructor" className="ph-section ph-band py-12 md:py-20">
       <div className="mx-auto grid max-w-4xl items-center gap-8 px-4 md:grid-cols-[220px_1fr]">
         <Reveal>
           {/* Replace this placeholder with <img src="/instructor.jpg" alt="Bharath Kumar P." /> */}
-          <div className="mx-auto grid aspect-square w-48 place-items-center rounded-3xl bg-white text-muted shadow-card md:w-full" role="img" aria-label="Instructor photo placeholder">
+          <div className="ph-instructor-image mx-auto grid aspect-square w-48 place-items-center rounded-2xl text-muted md:w-full" role="img" aria-label="Instructor photo placeholder">
             <User size={64} />
           </div>
         </Reveal>
@@ -119,22 +187,26 @@ export function Instructor() {
   )
 }
 
-const includes = ['30 Days Training', 'Daily Live Classes', 'Hands-on Project', 'Individual Doubt Support', 'Resume Guidance', 'Interview Preparation']
+const includes = ['36 Days Training (6 + 30)', 'Hackathon & Product Development', 'Live Evening Classes', 'Hands-on Project', 'Individual Doubt Support', 'Resume Guidance', 'Interview Preparation']
 
 export function Pricing() {
   const registered = useRegistered()
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="pricing" className="ph-section ph-container py-12 md:py-20">
       <Reveal>
-        <div className="mx-auto max-w-md rounded-3xl border-2 border-brand/20 bg-white p-8 text-center shadow-lift">
+        <div className="ph-pricing mx-auto grid max-w-4xl gap-6 rounded-2xl p-6 md:grid-cols-[1fr_1.25fr] md:gap-8 md:p-8">
+          <div className="ph-price-summary">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">First Batch – Introductory Fee</p>
           <p className="mt-2 text-6xl font-extrabold text-navy">₹999</p>
-          <ul className="my-6 space-y-3 text-left">
+          <p className="mt-4 text-sm font-medium text-navy">Limited batch size: 25–30 students</p>
+          </div>
+          <div>
+          <ul className="mb-5 space-y-3 text-left">
             {includes.map(i => <li key={i} className="flex items-center gap-3 text-ink"><Check className="shrink-0 text-brand" size={18} />{i}</li>)}
           </ul>
-          <p className="mb-5 rounded-xl bg-soft py-2 text-sm font-medium text-navy">Limited batch size: 25–30 students</p>
           <RegisterButton label="Register to Book Your Seat" paidLabel="Pay ₹999 & Book Your Seat" className="w-full" />
           {!registered && <p className="mt-3 text-xs text-muted">Registration is free. After registering you can pay ₹999 to book your seat.</p>}
+          </div>
         </div>
       </Reveal>
     </section>
@@ -142,10 +214,12 @@ export function Pricing() {
 }
 
 const faqs = [
-  ['Who can join?', 'Engineering students, final-year students, fresh graduates and beginners interested in DevOps and Cloud.'],
+  ['Who can join?', 'Engineering students, final-year students, fresh graduates and beginners interested in hackathons, product development, DevOps and Cloud.'],
+  ['How long is the bootcamp?', '36 days in total: Days 1–6 cover Hackathon & Product Development; Days 7–36 cover DevOps & Cloud Engineering.'],
+  ['What happens in the hackathon module?', 'Learn hackathon preparation, identify problems, generate ideas, plan and build a basic working MVP, then pitch your project.'],
   ['Is prior DevOps experience required?', 'No. The course starts from the fundamentals and builds up step by step.'],
-  ['Are classes live?', 'Yes. Classes are conducted live online, with room for questions and interaction.'],
-  ['Will practical projects be included?', 'Yes. You build, containerize, automate and deploy a web application during the course.'],
+  ['Are classes live?', 'Yes. Classes are live, instructor-led online evening sessions, with room for questions and interaction.'],
+  ['Will practical projects be included?', 'Yes. You build and present a basic working application in the hackathon module, then containerize, automate, deploy and monitor it during the DevOps module.'],
   ['How can I clear my doubts?', 'Ask during live sessions, and get individual doubt-clearing support.'],
   ['What is the course fee?', 'The first batch introductory fee is ₹999.'],
   ['How do I book my seat?', 'Register on this website first (it is free). After registering, the Register buttons change to "Pay & Book Your Seat", which you use to pay the ₹999 fee and confirm your seat.'],
@@ -155,14 +229,14 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="bg-soft/60 py-16 md:py-24">
+    <section id="faq" className="ph-section ph-band py-12 md:py-20">
       <div className="mx-auto max-w-3xl px-4">
         <SectionHeading title="Frequently Asked Questions" />
         <div className="space-y-3">
           {faqs.map(([q, a], i) => {
             const isOpen = open === i
             return (
-              <div key={q} className="rounded-2xl bg-white shadow-card">
+              <div key={q} className="ph-faq-item rounded-xl bg-white">
                 <h3>
                   <button className="flex w-full items-center justify-between gap-4 rounded-2xl p-5 text-left font-semibold text-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"
                     aria-expanded={isOpen} aria-controls={`faq-${i}`} id={`faq-btn-${i}`} onClick={() => setOpen(isOpen ? null : i)}>

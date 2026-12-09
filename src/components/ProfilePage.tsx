@@ -40,7 +40,7 @@ export default function ProfilePage() {
   const [dlError, setDlError] = useState('')
 
   useEffect(() => {
-    document.title = 'My Profile – DevOps & Cloud Engineering Bootcamp'
+    document.title = 'My Profile – Hackathon to DevOps & Cloud Engineering Bootcamp'
     setMeta('description', 'Your registration details, payment status and certificate.')
     setMeta('robots', 'noindex, nofollow') // private page: keep it out of search results
   }, [])
@@ -70,7 +70,7 @@ export default function ProfilePage() {
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4" aria-label="Main">
           <a href="/" className="flex items-center gap-2 font-bold text-navy">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-navy text-cyan"><Terminal size={18} /></span>
-            <span className="hidden sm:inline">DevOps &amp; Cloud Bootcamp</span>
+            <span className="hidden sm:inline">Hackathon to DevOps &amp; Cloud Bootcamp</span>
           </a>
           <div className="flex items-center gap-5 text-sm font-medium">
             <a href="/demo" className="text-muted hover:text-brand">Full demo</a>
@@ -173,7 +173,7 @@ export default function ProfilePage() {
                     {dlError && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{dlError}</p>}
                   </div>
                 ) : (
-                  <p className="mt-3 text-sm text-muted">Your certificate will appear here after you complete the 30-day bootcamp and the instructor issues it.{p.completion !== 'Not started' ? ` Course progress: ${p.completion}.` : ''}</p>
+                  <p className="mt-3 text-sm text-muted">Your certificate will appear here after you complete your bootcamp and the instructor issues it.{p.completion !== 'Not started' ? ` Course progress: ${p.completion}.` : ''}</p>
                 )}
               </section>
 
