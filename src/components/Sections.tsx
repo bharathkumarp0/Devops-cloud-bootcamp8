@@ -36,19 +36,23 @@ const devopsTopics = [
   'Application deployment & monitoring',
 ]
 export function Curriculum() {
+  const [expanded, setExpanded] = useState<[boolean, boolean]>([true, true])
+  const toggle = (index: number) => setExpanded(prev => index === 0 ? [!prev[0], prev[1]] : [prev[0], !prev[1]])
   return (
-    <section id="curriculum" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <section id="curriculum" className="ph-section ph-container scroll-mt-20 py-12 md:py-16">
       <SectionHeading title="Your 36-Day Learning Journey" sub="Two connected modules. One working project, from idea to cloud deployment." />
+      <div className="ph-course-track" aria-label="36 day curriculum: 6 days hackathon, 30 days DevOps"><span>06 days</span><span>30 days</span></div>
       <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Reveal>
-          <article className="h-full rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-6 shadow-card sm:p-8">
+          <article className="ph-phase ph-phase-peach h-full p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-3">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-100 text-amber-700"><Lightbulb size={25} aria-hidden /></span>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">Days 1–6</span>
+              <span className="ph-day-label rounded-full px-3 py-1 text-sm font-bold">Days 1–6</span>
             </div>
             <h3 className="mt-4 text-2xl font-extrabold text-navy">Hackathon &amp; Product Development</h3>
             <p className="mt-2 text-muted">Learn the hackathon process, generate ideas, plan a product and build a basic application (MVP).</p>
-            <ul className="mt-5 space-y-3 text-sm text-ink">
+            <button type="button" className="ph-disclosure" onClick={()=>toggle(0)} aria-expanded={expanded[0]} aria-controls="hackathon-topics">Explore module topics <ChevronDown size={18} className={expanded[0] ? "rotate-180" : ""} aria-hidden/></button>
+            <ul id="hackathon-topics" hidden={!expanded[0]} className="mt-4 space-y-3 text-sm text-ink">
               {hackathonTopics.map(topic => <li key={topic} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-amber-700" size={17} aria-hidden />{topic}</li>)}
             </ul>
             <p className="mt-5 border-t border-amber-200 pt-4 text-sm font-semibold text-amber-900">Outcome: a working MVP and project pitch.</p>
@@ -56,41 +60,46 @@ export function Curriculum() {
         </Reveal>
         <div className="flex items-center justify-center text-brand" aria-hidden="true"><ArrowRight className="rotate-90 md:rotate-0" size={28} /></div>
         <Reveal delay={0.1}>
-          <article className="h-full rounded-3xl border border-brand/20 bg-gradient-to-br from-soft to-white p-6 shadow-card sm:p-8">
+          <article className="ph-phase ph-phase-lavender h-full p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-3">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand"><Workflow size={25} aria-hidden /></span>
-              <span className="rounded-full bg-brand px-3 py-1 text-sm font-bold text-white">Days 7–36</span>
+              <span className="ph-day-label rounded-full px-3 py-1 text-sm font-bold">Days 7–36</span>
             </div>
             <h3 className="mt-4 text-2xl font-extrabold text-navy">DevOps &amp; Cloud Engineering</h3>
             <p className="mt-2 text-muted">Learn industry-relevant tools and practices to containerize, automate, deploy and monitor your application.</p>
-            <ul className="mt-5 space-y-3 text-sm text-ink">
+            <button type="button" className="ph-disclosure" onClick={()=>toggle(1)} aria-expanded={expanded[1]} aria-controls="devops-topics">Explore module topics <ChevronDown size={18} className={expanded[1] ? "rotate-180" : ""} aria-hidden/></button>
+            <ul id="devops-topics" hidden={!expanded[1]} className="mt-4 space-y-3 text-sm text-ink">
               {devopsTopics.map(topic => <li key={topic} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-brand" size={17} aria-hidden />{topic}</li>)}
             </ul>
             <p className="mt-5 border-t border-brand/20 pt-4 text-sm font-semibold text-navy">Outcome: a working application deployed on the cloud.</p>
           </article>
         </Reveal>
       </div>
-      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-soft px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
+      <div className="ph-course-note mt-5 flex flex-col gap-3 rounded-xl px-5 py-4 sm:flex-row sm:items-center">
         <div><p className="font-bold text-navy">36 days · Live online · Evening sessions</p><p className="mt-1 text-sm text-muted">6 days of hackathon and 30 days of DevOps &amp; Cloud.</p></div>
       </div>
     </section>
   )
 }
 
+const techGroups = { All: [0,1,2,3,4,5,6,7,8,9,10], Foundations: [0,1], Delivery: [2,3,4,5], Cloud: [6,7,8,9,10] } as const
 export function Technologies() {
+  const [group, setGroup] = useState<keyof typeof techGroups>("All")
+  const visible: readonly number[] = techGroups[group]
   return (
-    <section id="technologies" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section id="technologies" className="ph-section ph-container py-12 md:py-20">
       <SectionHeading title="DevOps & Cloud Technologies" sub="Phase 2: the core tools used in real software delivery teams." />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {tech.map(([Icon, name, desc], i) => (
+      <div className="ph-filters" role="group" aria-label="Filter technologies">{(Object.keys(techGroups) as Array<keyof typeof techGroups>).map(key=><button type="button" key={key} aria-pressed={group===key} onClick={()=>setGroup(key)}>{key}</button>)}</div>
+      <div className="ph-tech-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tech.map(([Icon, name, desc], i) => visible.includes(i) ? (
           <Reveal key={name} delay={(i % 5) * 0.05}>
-            <div className="h-full rounded-2xl border border-soft bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-soft text-brand"><Icon size={22} /></span>
+            <div className="ph-tool h-full rounded-xl p-5">
+              <span className="ph-tool-icon mb-3 grid h-11 w-11 place-items-center rounded-xl"><Icon size={22} /></span>
               <h3 className="font-bold text-navy">{name}</h3>
               <p className="mt-1 text-sm text-muted">{desc}</p>
             </div>
           </Reveal>
-        ))}
+        ) : null)}
       </div>
     </section>
   )
@@ -107,17 +116,17 @@ const steps = [
 
 export function Project() {
   return (
-    <section id="project" className="bg-soft/60 py-12 md:py-20">
-      <div className="mx-auto max-w-6xl px-4">
+    <section id="project" className="ph-section ph-band py-12 md:py-20">
+      <div className="ph-container">
         <SectionHeading title="From Idea to a Deployed Product" sub="Build, pitch, containerize, automate and deploy your working application." />
-        <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ol className="ph-project-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map(([Icon, t, d], i) => (
             <Reveal key={t} delay={i * 0.05}>
-              <li className="relative h-full rounded-2xl bg-white p-4 shadow-card">
-                <span className="absolute -top-3 left-4 rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold text-white">{i + 1}</span>
+              <li className="ph-project-step relative h-full rounded-xl bg-white p-5">
+                <span className="ph-step-number absolute right-4 top-4 text-xs font-bold">{i + 1}</span>
                 <Icon className="mb-3 mt-1 text-brand" size={24} />
-                <h3 className="text-sm font-bold text-navy">{t}</h3>
-                <p className="mt-1 text-xs text-muted">{d}</p>
+                <h3 className="font-bold text-navy">{t}</h3>
+                <p className="mt-1 text-sm text-muted">{d}</p>
               </li>
             </Reveal>
           ))}
@@ -137,13 +146,13 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section id="benefits" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section id="benefits" className="ph-section ph-container py-12 md:py-20">
       <SectionHeading title="More Than Just Technical Training" />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="ph-benefits grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map(([Icon, t], i) => (
           <Reveal key={t} delay={(i % 3) * 0.05}>
-            <div className="flex items-center gap-4 rounded-2xl border border-soft p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-cyan"><Icon size={22} /></span>
+            <div className="ph-benefit flex h-full flex-col items-start gap-3 rounded-xl p-5">
+              <span className="ph-benefit-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl"><Icon size={22} /></span>
               <h3 className="font-semibold text-navy">{t}</h3>
             </div>
           </Reveal>
@@ -155,11 +164,11 @@ export function Benefits() {
 
 export function Instructor() {
   return (
-    <section id="instructor" className="bg-soft/60 py-12 md:py-20">
+    <section id="instructor" className="ph-section ph-band py-12 md:py-20">
       <div className="mx-auto grid max-w-4xl items-center gap-8 px-4 md:grid-cols-[220px_1fr]">
         <Reveal>
           {/* Replace this placeholder with <img src="/instructor.jpg" alt="Bharath Kumar P." /> */}
-          <div className="mx-auto grid aspect-square w-48 place-items-center rounded-3xl bg-white text-muted shadow-card md:w-full" role="img" aria-label="Instructor photo placeholder">
+          <div className="ph-instructor-image mx-auto grid aspect-square w-48 place-items-center rounded-2xl text-muted md:w-full" role="img" aria-label="Instructor photo placeholder">
             <User size={64} />
           </div>
         </Reveal>
@@ -183,17 +192,21 @@ const includes = ['36 Days Training (6 + 30)', 'Hackathon & Product Development'
 export function Pricing() {
   const registered = useRegistered()
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section id="pricing" className="ph-section ph-container py-12 md:py-20">
       <Reveal>
-        <div className="mx-auto max-w-md rounded-3xl border-2 border-brand/20 bg-white p-8 text-center shadow-lift">
+        <div className="ph-pricing mx-auto grid max-w-4xl gap-6 rounded-2xl p-6 md:grid-cols-[1fr_1.25fr] md:gap-8 md:p-8">
+          <div className="ph-price-summary">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">First Batch – Introductory Fee</p>
           <p className="mt-2 text-6xl font-extrabold text-navy">₹999</p>
-          <ul className="my-6 space-y-3 text-left">
+          <p className="mt-4 text-sm font-medium text-navy">Limited batch size: 25–30 students</p>
+          </div>
+          <div>
+          <ul className="mb-5 space-y-3 text-left">
             {includes.map(i => <li key={i} className="flex items-center gap-3 text-ink"><Check className="shrink-0 text-brand" size={18} />{i}</li>)}
           </ul>
-          <p className="mb-5 rounded-xl bg-soft py-2 text-sm font-medium text-navy">Limited batch size: 25–30 students</p>
           <RegisterButton label="Register to Book Your Seat" paidLabel="Pay ₹999 & Book Your Seat" className="w-full" />
           {!registered && <p className="mt-3 text-xs text-muted">Registration is free. After registering you can pay ₹999 to book your seat.</p>}
+          </div>
         </div>
       </Reveal>
     </section>
@@ -216,14 +229,14 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="bg-soft/60 py-12 md:py-20">
+    <section id="faq" className="ph-section ph-band py-12 md:py-20">
       <div className="mx-auto max-w-3xl px-4">
         <SectionHeading title="Frequently Asked Questions" />
         <div className="space-y-3">
           {faqs.map(([q, a], i) => {
             const isOpen = open === i
             return (
-              <div key={q} className="rounded-2xl bg-white shadow-card">
+              <div key={q} className="ph-faq-item rounded-xl bg-white">
                 <h3>
                   <button className="flex w-full items-center justify-between gap-4 rounded-2xl p-5 text-left font-semibold text-navy focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan/50"
                     aria-expanded={isOpen} aria-controls={`faq-${i}`} id={`faq-btn-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
